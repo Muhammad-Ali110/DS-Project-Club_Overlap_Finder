@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>University Club Overlap Finder</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.3/Sortable.min.js"
+      defer
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">University Club Overlap Finder</p>
+          <h1>
+            Map student membership across clubs and expose overlap patterns.
+          </h1>
+        </div>
+      </header>
+
+      <section class="analytics-row" aria-label="Analytics summary">
+        <article class="analytics-card">
+          <span class="card-label">Total Unique Students (Union)</span>
+          <strong class="card-value" id="union-count">0</strong>
+        </article>
+        <article class="analytics-card">
+          <span class="card-label">Super Achievers (Intersection)</span>
+          <strong class="card-value" id="intersection-count">0</strong>
+        </article>
+      </section>
+
+      <main class="workspace" aria-label="Club overlap workspace">
+        <section
+          class="column column-left"
+          aria-labelledby="student-directory-title"
+        >
+          <div class="panel-heading">
+            <h2 id="student-directory-title">Student Directory</h2>
+          </div>
+          <ul class="student-directory" id="student-directory">
+            <li class="student-item" draggable="true">Pappu</li>
+            <li class="student-item" draggable="true">Bablu</li>
+            <li class="student-item" draggable="true">Taqdees</li>
+            <li class="student-item" draggable="true">Sumaiya</li>
+            <li class="student-item" draggable="true">Hoor Pari</li>
+            <li class="student-item" draggable="true">Tahaiya</li>
+            <li class="student-item" draggable="true">Ali</li>
+            <li class="student-item" draggable="true">Aaliyan</li>
+            <li class="student-item" draggable="true">Shampee</li>
+            <li class="student-item" draggable="true">Babu Rao</li>
+            <li class="student-item" draggable="true">Chahat Fateh ali Khan</li>
+            <li class="student-item" draggable="true">Pinky</li>
+            <li class="student-item" draggable="true">Sparrow (Ouch)</li>
+            <li class="student-item" draggable="true">Sherkhu Desperate</li>
+            <li class="student-item" draggable="true">Pushpa</li>
+          </ul>
+        </section>
+
+        <section class="column column-right" aria-label="Club drop zones">
+          <div class="panel-heading">
+            <h2>Club Workspaces</h2>
+          </div>
+
+          <div class="dropzone-grid">
+            <div class="dropzone-card" id="club-a" data-club="A">
+              <h3>Coding Society (Set A)</h3>
+              <ul
+                class="dropzone-list"
+                aria-label="Coding Society drop zone"
+              ></ul>
+            </div>
+
+            <div class="dropzone-card" id="club-b" data-club="B">
+              <h3>Sports Club (Set B)</h3>
+              <ul class="dropzone-list" aria-label="Sports Club drop zone"></ul>
+            </div>
+
+            <div class="dropzone-card" id="club-c" data-club="C">
+              <h3>Debating Team (Set C)</h3>
+              <ul
+                class="dropzone-list"
+                aria-label="Debating Team drop zone"
+              ></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section
+        id="results-dashboard"
+        aria-label="Set theory results dashboard"
+      ></section>
+    </div>
+  </body>
+</html>
